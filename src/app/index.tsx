@@ -15,7 +15,7 @@ export default function Welcome() {
         Tell Intent{'\n'}what you <T w="extrabold" size={36} color={colors.yellowDeep}>need.</T>
       </T>
       <T size={18} color={colors.textMuted} style={{ textAlign: 'center', marginTop: 12 }}>
-        We'll find the right people{'\n'}to make it happen.
+        We&apos;ll find the right people{'\n'}to make it happen.
       </T>
 
       <Orbit

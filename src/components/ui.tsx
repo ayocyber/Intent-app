@@ -18,6 +18,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { business } from '@/data/business';
+import { useApp } from '@/data/store';
 import { colors, fonts, radius, shadow } from '@/theme';
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -152,11 +154,13 @@ export function AppHeader({
   right?: boolean;
   onClose?: () => void;
 }) {
+  const { account, home } = useApp();
+  const biz = account === 'business';
   return (
     <View style={styles.header}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         {back && (
-          <Pressable hitSlop={12} onPress={() => (router.canGoBack() ? router.back() : router.replace('/home'))}>
+          <Pressable hitSlop={12} onPress={() => (router.canGoBack() ? router.back() : router.replace(home))}>
             <Ionicons name="chevron-back" size={26} color={colors.ink} />
           </Pressable>
         )}
@@ -168,12 +172,12 @@ export function AppHeader({
         </Pressable>
       ) : right ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-          <Pressable hitSlop={8} onPress={() => router.push('/notifications')}>
+          <Pressable hitSlop={8} onPress={() => router.push(biz ? '/business/notifications' : '/notifications')}>
             <Ionicons name="notifications-outline" size={26} color={colors.ink} />
             <View style={styles.dot} />
           </Pressable>
-          <Pressable onPress={() => router.push('/settings')}>
-            <Avatar />
+          <Pressable onPress={() => router.push(biz ? '/business/settings' : '/settings')}>
+            <Avatar initials={biz ? business.initials : undefined} />
           </Pressable>
         </View>
       ) : null}
@@ -376,22 +380,22 @@ export function Chip({
 export function Pill({
   label,
   icon,
-  tone = 'green',
+  tone = 'yellow',
 }: {
   label: string;
   icon?: IconName;
-  tone?: 'green' | 'yellow' | 'grey' | 'blue';
+  tone?: 'yellow' | 'grey' | 'navy' | 'red';
 }) {
   const map = {
-    green: { bg: colors.greenSoft, fg: colors.green },
     yellow: { bg: colors.yellowSoft, fg: colors.ink },
     grey: { bg: colors.surfaceAlt, fg: colors.textMuted },
-    blue: { bg: '#E6F0FF', fg: colors.link },
+    navy: { bg: colors.navySoft, fg: colors.navy },
+    red: { bg: '#FDECEC', fg: colors.red },
   }[tone];
   return (
     <View style={[styles.pill, { backgroundColor: map.bg }]}>
       {icon && <Ionicons name={icon} size={14} color={map.fg} />}
-      <T w="medium" size={13} color={tone === 'green' ? colors.ink : map.fg}>
+      <T w="medium" size={13} color={map.fg}>
         {label}
       </T>
     </View>
@@ -414,7 +418,7 @@ export function MediaTile({
 }) {
   return (
     <LinearGradient
-      colors={['#DCE7FF', '#FFF4C2']}
+      colors={[colors.yellowTint, '#FFEFA0']}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       style={[{ height, width, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }, style]}

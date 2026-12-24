@@ -32,11 +32,11 @@ export default function Discover() {
           </View>
         </View>
         <T w="medium" size={17} style={{ marginTop: 12 }}>
-          You don't have to search.{'\n'}
+          You don&apos;t have to search.{'\n'}
           <T w="bold" size={17}>Just tell Intent what you need.</T>
         </T>
         <T size={15} color={colors.textMuted} style={{ marginTop: 10 }}>
-          Whether it's a property, a product, a service or an opportunity, Intent finds the right match for you.
+          Whether it&apos;s a property, a product, a service or an opportunity, Intent finds the right match for you.
         </T>
       </LinearGradient>
 
@@ -68,7 +68,7 @@ export default function Discover() {
         ))}
       </View>
 
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: '#EEF3FF', borderRadius: radius.lg, padding: 18, marginTop: 20 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: colors.yellowTint, borderRadius: radius.lg, padding: 18, marginTop: 20 }}>
         <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: colors.yellowSoft, alignItems: 'center', justifyContent: 'center' }}>
           <Ionicons name="flash" size={26} color={colors.yellowDeep} />
         </View>

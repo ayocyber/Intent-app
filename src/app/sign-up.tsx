@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { Button, Checkbox, Field, LinkText, Logo, Screen, Segmented, T } from '@/components/ui';
+import { Button, Checkbox, Chip, Field, LinkText, Logo, Screen, Segmented, T } from '@/components/ui';
 import { useApp } from '@/data/store';
 import type { AccountType } from '@/data/types';
 import { colors } from '@/theme';
@@ -13,12 +13,13 @@ export default function SignUp() {
   const { setAccount } = useApp();
   const [type, setType] = useState<AccountType>(params.type === 'business' ? 'business' : 'personal');
   const [agree, setAgree] = useState(false);
+  const [category, setCategory] = useState('Real Estate');
   const biz = type === 'business';
 
   const submit = () => {
     // TODO: create account via Supabase; business accounts start the 7-day trial.
     setAccount(type);
-    router.replace(biz ? '/business' : '/discover');
+    router.replace(biz ? '/business/onboarding' : '/discover');
   };
 
   return (
@@ -32,11 +33,11 @@ export default function SignUp() {
 
       <View style={{ marginTop: 20, marginBottom: 6 }}>
         <T w="extrabold" size={32} color={colors.navy} style={{ lineHeight: 38 }}>
-          {biz ? 'Register Your\nBusiness' : 'Create Your\nIntent Account'}
+          {biz ? 'Create Your\nBusiness Account' : 'Create Your\nIntent Account'}
         </T>
         <T size={16} color={colors.textMuted} style={{ marginTop: 8 }}>
           {biz
-            ? 'Receive relevant, qualified demand. Your 7-day free trial starts today.'
+            ? 'Connect with customers, receive requests and grow your business. Your 7-day free trial starts today.'
             : 'Join a smarter, more connected platform.'}
         </T>
       </View>
@@ -55,6 +56,14 @@ export default function SignUp() {
           <Field icon="business-outline" placeholder="Business Name" />
           <Field icon="person-outline" placeholder="Your Full Name" />
           <Field icon="mail-outline" placeholder="Business Email" autoCapitalize="none" keyboardType="email-address" />
+          <View style={{ gap: 8 }}>
+            <T w="semibold" size={14}>Business category</T>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              {['Real Estate', 'Automobile', 'Electronics', 'Services', 'Recruitment'].map((c) => (
+                <Chip key={c} label={c} active={c === category} onPress={() => setCategory(c)} />
+              ))}
+            </View>
+          </View>
         </>
       ) : (
         <>
@@ -77,12 +86,12 @@ export default function SignUp() {
 
       <Checkbox checked={agree} onToggle={() => setAgree((a) => !a)}>
         <T size={14}>
-          I agree to the <T size={14} color={colors.link}>Terms of Service</T> and{' '}
-          <T size={14} color={colors.link}>Privacy Policy</T>
+          I agree to the <T w="semibold" size={14} color={colors.link} style={{ textDecorationLine: 'underline' }}>Terms of Service</T> and{' '}
+          <T w="semibold" size={14} color={colors.link} style={{ textDecorationLine: 'underline' }}>Privacy Policy</T>
         </T>
       </Checkbox>
 
-      <Button label={biz ? 'Start Free Trial' : 'Create Account'} disabled={!agree} onPress={submit} />
+      <Button label={biz ? 'Create Business Account' : 'Create Account'} disabled={!agree} onPress={submit} />
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <View style={{ flex: 1, height: 1, backgroundColor: colors.border }} />

@@ -1,4 +1,5 @@
-// Intent design tokens — derived from the approved mockups (yellow + navy).
+// Intent design tokens: yellow + navy only. Client feedback (Dec 2026): no green;
+// success, active and online states use yellow. Red is only for destructive actions.
 
 export const colors = {
   yellow: '#FFE01B',
@@ -13,9 +14,8 @@ export const colors = {
   border: '#E6E8F0',
   surface: '#FFFFFF',
   surfaceAlt: '#F5F6FA',
-  link: '#1A47E5',
-  green: '#16A34A',
-  greenSoft: '#E3F7EA',
+  link: '#0B1442',
+  navySoft: '#E9EBF5',
   red: '#EF4444',
   verified: '#1D8BF1',
 };

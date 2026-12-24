@@ -22,15 +22,20 @@ The MVP is finished when this works with real accounts and real data:
 | Area | Today |
 |---|---|
 | Consumer screens | Built, using sample data |
-| Business screens | One starter home screen |
+| Business screens | Built from the client's second set of 22 mockups, using sample data |
 | AI interpretation | Temporary word matcher on the phone (`src/data/interpret.ts`) |
 | Login, database, matching, notifications, payments, admin | Not started |
 
 Gaps in the existing screens:
 
-- The business home has no Intent input. The brief requires one (§7.2).
 - The user cannot choose Local, National or International reach (§16).
-- There are no screens for Intent detail/status, offer comparison, fulfilment and rating, or personal profile (§7.1).
+- On the consumer side there are no screens for Intent detail/status, offer comparison, fulfilment and rating, or personal profile (§7.1).
+
+## 2b. Client design feedback (December 2026)
+
+- Colours must be consistent. Use yellow instead of green.
+- Applied in `src/theme/index.ts`: yellow and navy only. Red is only for destructive actions. The verified tick stays blue.
+- The new mockups show the customer's phone number and call buttons. The app leaves these out because the brief (§10, §15) keeps contact details hidden until they are shared. Confirm with the client.
 
 ## 3. Technology
 
@@ -158,11 +163,11 @@ Fulfilment rate comes first (§22). After that: requests understood correctly, I
 |---|---|---|
 | 1 | Which categories launch first? The brief lists five. | Real estate and automobile |
 | 2 | Is subscription in the MVP? §20 includes it, but §21 puts it in Phase 3. | Include the trial and one simple paid plan |
-| 3 | What are the plan prices? The brief leaves them to market testing. | Client to propose starting prices |
+| 3 | What are the plan prices? The brief leaves them to market testing. | Mockups show Starter ₦9,999, Premium ₦49,999, Enterprise ₦99,999 per month. Client to confirm |
 | 4 | Do personal users pay? One mockup shows "Intent Pro", but the brief charges businesses. | Free for personal users |
 | 5 | How do freelancers and individual sellers respond? | Use a business account marked "Individual" |
 | 6 | Which documents prove a business is genuine? | Client to confirm the list |
-| 7 | Who designs the missing business screens? | Designer, or we extend the current style |
+| 7 | Who designs the missing business screens? | Done: client sent mockups in December 2026 |
 | 8 | Who owns and pays for the Supabase, Claude, Paystack, Expo and app store accounts? | The client's company |
 
 ## 11. Main risks

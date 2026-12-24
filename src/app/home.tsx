@@ -38,7 +38,7 @@ export default function Home() {
           <T w="extrabold" size={36} color={colors.yellowDeep}>today?</T>
         </T>
         <T size={17} color={colors.textMuted} style={{ textAlign: 'center', marginTop: 10 }}>
-          Tell Intent what you're looking for.{'\n'}We'll help make it happen.
+          Tell Intent what you&apos;re looking for.{'\n'}We&apos;ll help make it happen.
         </T>
       </View>
 

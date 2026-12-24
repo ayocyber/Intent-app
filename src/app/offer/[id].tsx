@@ -46,7 +46,7 @@ export default function OfferDetail() {
       <AppHeader />
 
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 }}>
-        {o.respondent.verified ? <Pill label="Verified Business" icon="checkmark-circle" tone="green" /> : <View />}
+        {o.respondent.verified ? <Pill label="Verified Business" icon="checkmark-circle" /> : <View />}
         <Pill label={`${o.respondent.rating} (${o.respondent.reviews} reviews)`} icon="star" tone="yellow" />
       </View>
 
@@ -73,9 +73,9 @@ export default function OfferDetail() {
       </MediaTile>
 
       <T w="bold" size={24} style={{ marginTop: 16, lineHeight: 30 }}>{o.title}</T>
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 6 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
         <T w="extrabold" size={30}>{formatNaira(o.price)}</T>
-        <Pill label={o.availability} icon="checkmark-circle" tone="green" />
+        <Pill label={o.availability} icon="checkmark-circle" />
       </View>
 
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 14 }}>
@@ -98,17 +98,17 @@ export default function OfferDetail() {
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 }}>
           {o.highlights.map((h) => (
             <View key={h} style={{ width: '50%', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Ionicons name="checkmark" size={18} color={colors.green} />
+              <Ionicons name="checkmark" size={18} color={colors.yellowDeep} />
               <T size={14}>{h}</T>
             </View>
           ))}
         </View>
       </View>
 
-      <View style={{ flexDirection: 'row', gap: 10, backgroundColor: '#EEF3FF', borderRadius: radius.md, padding: 12, marginTop: 14 }}>
+      <View style={{ flexDirection: 'row', gap: 10, backgroundColor: colors.yellowTint, borderRadius: radius.md, padding: 12, marginTop: 14 }}>
         <Ionicons name="shield-checkmark-outline" size={20} color={colors.link} />
         <T size={13} style={{ flex: 1 }}>
-          Your phone number stays private. Share contact details from the chat only when you're ready.
+          Your phone number stays private. Share contact details from the chat only when you&apos;re ready.
         </T>
       </View>
     </Screen>

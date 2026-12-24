@@ -9,7 +9,7 @@ import { useApp } from '@/data/store';
 import { colors, formatNaira, formatNairaShort, radius, shadow } from '@/theme';
 
 export default function Matches() {
-  const { draft } = useApp();
+  const { draft, home } = useApp();
   const [saved, setSaved] = useState<Record<string, boolean>>({});
   const [banner, setBanner] = useState(true);
   const p = draft.parsed;
@@ -87,7 +87,7 @@ export default function Matches() {
                 <T size={12} color={colors.textMuted}> | {o.availability}</T>
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 2 }}>
-                <Pill label={`${o.score}% Match`} icon="checkmark-circle" tone="green" />
+                <Pill label={`${o.score}% Match`} icon="checkmark-circle" />
                 <T w="semibold" size={13} color={colors.link}>Details →</T>
               </View>
             </View>
@@ -98,12 +98,12 @@ export default function Matches() {
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.yellowTint, borderRadius: radius.lg, padding: 16, marginTop: 18 }}>
         <Ionicons name="bulb-outline" size={26} color={colors.yellowDeep} />
         <View style={{ flex: 1 }}>
-          <T w="bold">Can't find what you're looking for?</T>
+          <T w="bold">Can&apos;t find what you&apos;re looking for?</T>
           <T size={13} color={colors.textMuted}>Refine your request or try a different location.</T>
         </View>
         <Button label="Edit Intent" variant="outline" icon={null} size="sm" onPress={() => router.push('/review')} />
       </View>
-      <Button label="Back to Home" variant="ghost" icon={null} onPress={() => router.replace('/home')} style={{ marginTop: 6 }} />
+      <Button label="Back to Home" variant="ghost" icon={null} onPress={() => router.replace(home)} style={{ marginTop: 6 }} />
     </Screen>
   );
 }

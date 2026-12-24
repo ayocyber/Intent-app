@@ -6,18 +6,20 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { AppHeader, Button, Card, IconName, MediaTile, Pill, Screen, T } from '@/components/ui';
 import { categoryIcon } from '@/data/interpret';
 import { intents } from '@/data/mock';
+import { useApp } from '@/data/store';
 import type { IntentStatus } from '@/data/types';
 import { colors } from '@/theme';
 
 type Filter = 'all' | 'active' | 'fulfilled' | 'closed';
 
-const statusPill: Partial<Record<IntentStatus, { label: string; tone: 'green' | 'blue' | 'grey'; icon: IconName }>> = {
-  active: { label: 'Active', tone: 'green', icon: 'checkmark-circle' },
-  fulfilled: { label: 'Fulfilled', tone: 'blue', icon: 'checkmark-done-circle' },
+const statusPill: Partial<Record<IntentStatus, { label: string; tone: 'yellow' | 'navy' | 'grey'; icon: IconName }>> = {
+  active: { label: 'Active', tone: 'yellow', icon: 'checkmark-circle' },
+  fulfilled: { label: 'Fulfilled', tone: 'navy', icon: 'checkmark-done-circle' },
   closed: { label: 'Closed', tone: 'grey', icon: 'remove-circle' },
 };
 
 export default function MyIntents() {
+  const { home } = useApp();
   const [filter, setFilter] = useState<Filter>('all');
   const count = (s: Filter) => (s === 'all' ? intents.length : intents.filter((i) => i.status === s).length);
   const list = filter === 'all' ? intents : intents.filter((i) => i.status === filter);
@@ -30,7 +32,7 @@ export default function MyIntents() {
           <T w="extrabold" size={32} color={colors.ink}>My Intents</T>
           <T color={colors.textMuted}>Track and manage all your requests in one place.</T>
         </View>
-        <Button label="New Intent" leftIcon="add" icon={null} size="sm" onPress={() => router.replace('/home')} />
+        <Button label="New Intent" leftIcon="add" icon={null} size="sm" onPress={() => router.replace(home)} />
       </View>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 16 }}>

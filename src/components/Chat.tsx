@@ -10,11 +10,13 @@ export function Bubble({
   time,
   children,
   themAvatar,
+  meInitials,
 }: {
   from: 'me' | 'them' | 'ai';
   time?: string;
   children: ReactNode;
   themAvatar?: ReactNode;
+  meInitials?: string;
 }) {
   const mine = from === 'me';
   return (
@@ -36,7 +38,7 @@ export function Bubble({
           </View>
         )}
       </View>
-      {mine && <Avatar size={38} />}
+      {mine && <Avatar size={38} initials={meInitials} />}
     </View>
   );
 }

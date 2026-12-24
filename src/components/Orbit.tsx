@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, Easing, View } from 'react-native';
 
 import { colors, shadow } from '@/theme';
@@ -7,8 +7,8 @@ import { IconName, LogoMark } from './ui';
 
 /** The glowing logo with category icons orbiting it (splash + matching screens). */
 export function Orbit({ size = 300, icons, spin = false }: { size?: number; icons: IconName[]; spin?: boolean }) {
-  const rot = useRef(new Animated.Value(0)).current;
-  const pulse = useRef(new Animated.Value(0)).current;
+  const [rot] = useState(() => new Animated.Value(0));
+  const [pulse] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
     const loops = [

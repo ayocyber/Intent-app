@@ -9,7 +9,7 @@ import { useApp } from '@/data/store';
 import { colors, formatNairaShort, radius } from '@/theme';
 
 export default function Matching() {
-  const { draft } = useApp();
+  const { draft, home } = useApp();
   const p = draft.parsed;
   const [stage, setStage] = useState(0);
 
@@ -36,7 +36,7 @@ export default function Matching() {
 
   return (
     <Screen>
-      <AppHeader back={false} right={false} onClose={() => router.replace('/home')} />
+      <AppHeader back={false} right={false} onClose={() => router.replace(home)} />
       <View style={{ alignItems: 'center' }}>
         <Orbit size={300} spin icons={['home', 'cart-outline', 'people', 'briefcase', 'car']} />
         <T w="extrabold" size={26} color={colors.ink}>

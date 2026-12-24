@@ -39,8 +39,8 @@ export default function Chat() {
             </View>
             <T size={13} color={colors.textMuted}>{r.kind} • {r.city}</T>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 }}>
-              <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.green }} />
-              <T size={12} color={colors.green}>Online now</T>
+              <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.yellowDeep }} />
+              <T size={12} color={colors.textMuted}>Online now</T>
             </View>
           </View>
           <Pressable style={{ width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' }}>
@@ -58,10 +58,10 @@ export default function Chat() {
                 <View style={{ gap: 10 }}>
                   <T size={16}>{m.text}</T>
                   <View style={{ flexDirection: 'row', gap: 10, backgroundColor: '#fff', borderRadius: radius.md, padding: 8 }}>
-                    <MediaTile icon="home" width={96} height={96} />
+                    <MediaTile icon="home" width={76} height={96} />
                     <View style={{ flex: 1, gap: 4 }}>
                       <T w="semibold" size={14}>{offer.title}</T>
-                      <T w="extrabold" size={16}>{formatNaira(offer.price)}</T>
+                      <T w="extrabold" size={15}>{formatNaira(offer.price)}</T>
                       <Pressable onPress={() => router.push({ pathname: '/offer/[id]', params: { id: offer.id } })}>
                         <T w="semibold" size={13} color={colors.link}>View Offer →</T>
                       </Pressable>
