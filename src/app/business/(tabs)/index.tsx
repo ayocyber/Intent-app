@@ -24,7 +24,7 @@ export default function BusinessHome() {
   };
 
   return (
-    <Screen>
+    <Screen tab>
       <AppHeader back={false} tagline={false} />
 
       <Pressable onPress={() => router.push('/business/profile')} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 8 }}>
@@ -80,7 +80,7 @@ export default function BusinessHome() {
 
       <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
         <Button label="Conversations" variant="outline" leftIcon="chatbubbles-outline" icon={null} size="md" style={{ flex: 1, paddingHorizontal: 8 }} onPress={() => router.push('/business/chats')} />
-        <Button label="My Requests" variant="outline" leftIcon="list-outline" icon={null} size="md" style={{ flex: 1, paddingHorizontal: 8 }} onPress={() => router.push('/intents')} />
+        <Button label="My Requests" variant="outline" leftIcon="list-outline" icon={null} size="md" style={{ flex: 1, paddingHorizontal: 8 }} onPress={() => router.push('/business/requests')} />
       </View>
 
       <View style={{ backgroundColor: colors.navy, borderRadius: radius.lg, padding: 20, marginTop: 20, gap: 8 }}>

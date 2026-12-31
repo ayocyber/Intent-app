@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { AppHeader, Button, Card, IconName, MediaTile, Pill, Screen, T } from '@/components/ui';
+import { AppHeader, Button, Card, IconName, MediaTile, Pill, Screen, T } from './ui';
 import { categoryIcon } from '@/data/interpret';
 import { intents } from '@/data/mock';
 import { useApp } from '@/data/store';
@@ -18,21 +18,21 @@ const statusPill: Partial<Record<IntentStatus, { label: string; tone: 'yellow' |
   closed: { label: 'Closed', tone: 'grey', icon: 'remove-circle' },
 };
 
-export default function MyIntents() {
+export function MyIntents({ tab = false }: { tab?: boolean }) {
   const { home } = useApp();
   const [filter, setFilter] = useState<Filter>('all');
   const count = (s: Filter) => (s === 'all' ? intents.length : intents.filter((i) => i.status === s).length);
   const list = filter === 'all' ? intents : intents.filter((i) => i.status === filter);
 
   return (
-    <Screen>
-      <AppHeader />
+    <Screen tab={tab}>
+      <AppHeader back={!tab} />
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginTop: 4 }}>
         <View style={{ flex: 1 }}>
           <T w="extrabold" size={32} color={colors.ink}>My Intents</T>
           <T color={colors.textMuted}>Track and manage all your requests in one place.</T>
         </View>
-        <Button label="New Intent" leftIcon="add" icon={null} size="sm" onPress={() => router.replace(home)} />
+        <Button label="New Intent" leftIcon="add" icon={null} size="sm" onPress={() => router.dismissTo(home)} />
       </View>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 16 }}>

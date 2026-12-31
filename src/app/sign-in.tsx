@@ -6,6 +6,7 @@ import { Button, Checkbox, Field, LinkText, Logo, Screen, Segmented, T } from '@
 import { useApp } from '@/data/store';
 import type { AccountType } from '@/data/types';
 import { colors } from '@/theme';
+import { startAt } from '@/utils/session';
 
 export default function SignIn() {
   const { setAccount } = useApp();
@@ -16,7 +17,7 @@ export default function SignIn() {
   const submit = () => {
     // TODO: Supabase auth. For now, route into the right experience.
     setAccount(type);
-    router.replace(biz ? '/business' : '/home');
+    startAt(biz ? '/business' : '/home');
   };
 
   return (

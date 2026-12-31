@@ -103,7 +103,7 @@ export default function Matches() {
         </View>
         <Button label="Edit Intent" variant="outline" icon={null} size="sm" onPress={() => router.push('/review')} />
       </View>
-      <Button label="Back to Home" variant="ghost" icon={null} onPress={() => router.replace(home)} style={{ marginTop: 6 }} />
+      <Button label="Back to Home" variant="ghost" icon={null} onPress={() => router.dismissTo(home)} style={{ marginTop: 6 }} />
     </Screen>
   );
 }

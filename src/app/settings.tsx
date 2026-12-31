@@ -1,95 +1,78 @@
-import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import { ReactNode, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import Constants from 'expo-constants';
+import { useState } from 'react';
 
-import { AppHeader, Avatar, Button, Card, IconName, Pill, Screen, SectionTitle, T } from '@/components/ui';
-import { me } from '@/data/mock';
-import { useApp } from '@/data/store';
-import { colors, radius } from '@/theme';
+import { Row, TitleHeader } from '@/components/biz';
+import { Option, OptionList, Sheet } from '@/components/Sheet';
+import { Button, Card, IconName, Pill, Screen, SectionTitle, T } from '@/components/ui';
+import { Prefs, useApp } from '@/data/store';
+import { colors } from '@/theme';
 
-function Row({ icon, title, sub, right, last }: { icon: IconName; title: string; sub: string; right?: ReactNode; last?: boolean }) {
-  return (
-    <Pressable style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderBottomWidth: last ? 0 : 1, borderColor: colors.border }}>
-      <Ionicons name={icon} size={26} color={colors.navy} />
-      <View style={{ flex: 1 }}>
-        <T w="bold" size={16}>{title}</T>
-        <T size={13} color={colors.textMuted}>{sub}</T>
-      </View>
-      {right}
-      <Ionicons name="chevron-forward" size={20} color={colors.ink} />
-    </Pressable>
-  );
-}
+type Key = 'city' | keyof Prefs;
+
+const prefs: { key: Key; icon: IconName; title: string; sub: string; options: Option[] }[] = [
+  { key: 'city', icon: 'location', title: 'Location Preferences', sub: 'Set your default location', options: ['Lagos', 'Abuja', 'Port Harcourt', 'Ibadan'].map((label) => ({ label })) },
+  {
+    key: 'reach', icon: 'earth', title: 'Match Reach', sub: 'Choose local, national or international',
+    options: [
+      { label: 'Local', sub: 'Respondents in your area' },
+      { label: 'National', sub: 'Respondents across your country' },
+      { label: 'International', sub: 'Respondents from other countries' },
+    ],
+  },
+  { key: 'currency', icon: 'cash', title: 'Currency', sub: 'Choose your preferred currency', options: [{ label: 'NGN (₦)' }, { label: 'USD ($)', soon: true }, { label: 'GBP (£)', soon: true }] },
+  { key: 'appearance', icon: 'color-palette', title: 'Appearance', sub: 'Choose your theme', options: [{ label: 'Light' }, { label: 'Dark', soon: true }, { label: 'Auto', soon: true }] },
+  { key: 'language', icon: 'language', title: 'Language', sub: 'Choose your language', options: [{ label: 'English' }, { label: 'French', soon: true }] },
+  { key: 'region', icon: 'globe', title: 'Region', sub: 'Set your country or region', options: [{ label: 'Nigeria' }, { label: 'Ghana', soon: true }, { label: 'United Kingdom', soon: true }] },
+];
 
 export default function Settings() {
-  const { setAccount } = useApp();
-  const [theme, setTheme] = useState<'Light' | 'Dark' | 'Auto'>('Light');
+  const { draft, setDraft, prefs: saved, setPrefs } = useApp();
+  const [open, setOpen] = useState(false);
+  const [about, setAbout] = useState(false);
+  const [current, setCurrent] = useState(prefs[0]);
+  const valueOf = (k: Key) => (k === 'city' ? draft.city : saved[k]);
+
+  const pick = (label: string) => {
+    if (current.key === 'city') setDraft({ city: label });
+    else setPrefs({ [current.key]: label });
+    setOpen(false);
+  };
 
   return (
     <Screen>
-      <AppHeader />
-      <T w="extrabold" size={32} color={colors.ink}>Settings</T>
-      <T color={colors.textMuted}>Manage your account, preferences and more.</T>
+      <TitleHeader title="Settings" sub="Manage your preferences and personalise your Intent experience." right={false} />
 
-      <Card style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 16, backgroundColor: colors.surfaceAlt }}>
-        <Avatar size={72} initials={me.initials} />
-        <View style={{ flex: 1 }}>
-          <T w="bold" size={19}>{me.name}</T>
-          <T color={colors.textMuted}>{me.handle}</T>
-        </View>
-        <Button label="Edit Profile" variant="outline" icon={null} size="sm" />
-      </Card>
-
-      <SectionTitle>Account & Security</SectionTitle>
+      <SectionTitle style={{ marginTop: 10 }}>Preferences</SectionTitle>
       <Card style={{ paddingVertical: 4 }}>
-        <Row icon="person-circle" title="Identity Verification" sub="Verify your identity for greater trust." right={<Pill label="Verified" icon="checkmark-circle" />} />
-        <Row icon="cash" title="Financial Readiness" sub="Optional. Shared only with your consent." right={<Pill label="Not Verified" tone="grey" />} />
-        <Row icon="lock-closed" title="Privacy & Security" sub="Control what respondents can see." />
-        <Row icon="notifications" title="Notifications" sub="Manage your notification preferences." last />
+        {prefs.map((p, i) => (
+          <Row
+            key={p.key}
+            icon={p.icon}
+            title={p.title}
+            sub={p.sub}
+            value={<Pill label={valueOf(p.key)} tone={p.key === 'appearance' ? 'yellow' : 'grey'} />}
+            onPress={() => { setCurrent(p); setOpen(true); }}
+            last={i === prefs.length - 1}
+          />
+        ))}
       </Card>
 
-      <SectionTitle>Preferences</SectionTitle>
+      <SectionTitle>Support & Legal</SectionTitle>
       <Card style={{ paddingVertical: 4 }}>
-        <Row icon="location" title="Location Preferences" sub="Default area for your Intents." right={<Pill label={me.location} tone="grey" />} />
-        <Row icon="earth" title="Match Reach" sub="Local, national or international." right={<Pill label="Local" tone="grey" />} />
-        <Row icon="cash-outline" title="Currency" sub="Choose your preferred currency." right={<Pill label="NGN (₦)" tone="grey" />} />
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderBottomWidth: 1, borderColor: colors.border }}>
-          <Ionicons name="color-palette" size={26} color={colors.navy} />
-          <View style={{ flex: 1 }}>
-            <T w="bold" size={16}>Appearance</T>
-            <T size={13} color={colors.textMuted}>Choose your theme.</T>
-          </View>
-          <View style={{ flexDirection: 'row', backgroundColor: colors.surfaceAlt, borderRadius: radius.pill, padding: 3 }}>
-            {(['Light', 'Dark', 'Auto'] as const).map((t) => (
-              <Pressable key={t} onPress={() => setTheme(t)} style={{ paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: theme === t ? colors.yellow : 'transparent' }}>
-                <T size={13} w="medium">{t}</T>
-              </Pressable>
-            ))}
-          </View>
-        </View>
-        <Row icon="globe" title="Language & Region" sub="Set your language and region." right={<Pill label="English (NG)" tone="grey" />} last />
+        <Row icon="headset" title="Help & Support" />
+        <Row icon="document-text" title="Terms of Service" />
+        <Row icon="shield-checkmark" title="Privacy Policy" />
+        <Row icon="information-circle" title="About Intent" onPress={() => setAbout(true)} last />
       </Card>
 
-      <SectionTitle>Support & More</SectionTitle>
-      <Card style={{ paddingVertical: 4 }}>
-        <Row icon="headset" title="Help & Support" sub="Get help or contact us." />
-        <Row icon="document-text" title="Terms of Service" sub="Read our terms and conditions." />
-        <Row icon="shield-checkmark" title="Privacy Policy" sub="Learn how we protect your data." />
-        <Row icon="information-circle" title="About Intent" sub="Version 1.0.0" last />
-      </Card>
-
-      <Button
-        label="Log Out"
-        variant="outline"
-        leftIcon="log-out-outline"
-        icon={null}
-        style={{ marginTop: 24 }}
-        onPress={() => {
-          setAccount(null);
-          router.replace('/');
-        }}
-      />
+      <Sheet visible={open} title={current.title} onClose={() => setOpen(false)}>
+        <OptionList options={current.options} value={valueOf(current.key)} onPick={pick} />
+      </Sheet>
+      <Sheet visible={about} title="About Intent" onClose={() => setAbout(false)}>
+        <T color={colors.textMuted}>Tell Intent what you need. We find the right people to make it happen.</T>
+        <T w="semibold" color={colors.navy}>Version {Constants.expoConfig?.version ?? '1.0.0'}</T>
+        <Button label="Close" icon={null} size="md" onPress={() => setAbout(false)} />
+      </Sheet>
     </Screen>
   );
 }

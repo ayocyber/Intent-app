@@ -10,7 +10,7 @@ const steps = ['Verify\nAccount', 'Verify\nBusiness', 'Complete\nProfile', 'Star
 
 export default function Onboarding() {
   return (
-    <Screen footer={<Button label="Save Profile" onPress={() => router.replace('/business')} />}>
+    <Screen footer={<Button label="Save Profile" onPress={() => (router.canGoBack() ? router.back() : router.replace('/business'))} />}>
       <View style={{ paddingVertical: 14 }}><Logo size={28} /></View>
 
       <View style={{ flexDirection: 'row' }}>
@@ -59,7 +59,7 @@ export default function Onboarding() {
         <Field icon="call" placeholder="Business phone number" keyboardType="phone-pad" />
         <Field icon="mail" placeholder="Business email address" keyboardType="email-address" autoCapitalize="none" />
       </View>
-      <Notice icon="shield-checkmark" style={{ marginTop: 16 }}>Your contact details are only shown to a customer when you choose to share them.</Notice>
+      <Notice icon="shield-checkmark" style={{ marginTop: 16 }}>Customers never see your phone number or email. You chat and call inside Intent.</Notice>
     </Screen>
   );
 }

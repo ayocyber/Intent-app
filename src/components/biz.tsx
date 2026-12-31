@@ -4,15 +4,19 @@ import { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleProp, View, ViewStyle } from 'react-native';
 
 import type { DemandStatus, Property, ResponseStatus } from '@/data/business';
+import { useApp } from '@/data/store';
 import { colors, formatNaira, radius } from '@/theme';
 import { Card, IconName, MediaTile, Pill, T } from './ui';
 
-export function TitleHeader({ title, sub, right = true }: { title: string; sub?: string; right?: boolean }) {
+export function TitleHeader({ title, sub, right = true, back = true }: { title: string; sub?: string; right?: boolean; back?: boolean }) {
+  const { home } = useApp();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 14 }}>
-      <Pressable accessibilityLabel="Go back" hitSlop={12} onPress={() => (router.canGoBack() ? router.back() : router.replace('/business'))}>
-        <Ionicons name="chevron-back" size={26} color={colors.ink} />
-      </Pressable>
+      {back && (
+        <Pressable accessibilityLabel="Go back" hitSlop={12} onPress={() => (router.canGoBack() ? router.back() : router.replace(home))}>
+          <Ionicons name="chevron-back" size={26} color={colors.ink} />
+        </Pressable>
+      )}
       <View style={{ flex: 1 }}>
         <T w="extrabold" size={23} color={colors.navy}>{title}</T>
         {sub && <T size={13} color={colors.textMuted}>{sub}</T>}
@@ -22,7 +26,7 @@ export function TitleHeader({ title, sub, right = true }: { title: string; sub?:
           <Pressable accessibilityLabel="Notifications" hitSlop={8} onPress={() => router.push('/business/notifications')}>
             <Ionicons name="notifications-outline" size={24} color={colors.ink} />
           </Pressable>
-          <Pressable accessibilityLabel="Settings" hitSlop={8} onPress={() => router.push('/business/settings')}>
+          <Pressable accessibilityLabel="Settings" hitSlop={8} onPress={() => router.push('/settings')}>
             <Ionicons name="settings-outline" size={24} color={colors.ink} />
           </Pressable>
         </>
@@ -50,10 +54,10 @@ export function Tabs<K extends string>({ options, value, onChange }: { options: 
   );
 }
 
-export function IconBadge({ icon, size = 44, strong }: { icon: IconName; size?: number; strong?: boolean }) {
+export function IconBadge({ icon, size = 44, strong, danger }: { icon: IconName; size?: number; strong?: boolean; danger?: boolean }) {
   return (
-    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: strong ? colors.yellow : colors.yellowSoft, alignItems: 'center', justifyContent: 'center' }}>
-      <Ionicons name={icon} size={size * 0.5} color={colors.navy} />
+    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: danger ? '#FDECEC' : strong ? colors.yellow : colors.yellowSoft, alignItems: 'center', justifyContent: 'center' }}>
+      <Ionicons name={icon} size={size * 0.5} color={danger ? colors.red : colors.navy} />
     </View>
   );
 }
@@ -94,16 +98,17 @@ export function SectionHead({ icon, title, action, onAction }: { icon: IconName;
 }
 
 /** Settings-style row. Without `to`/`onPress` it is shown as not available yet. */
-export function Row({ icon, title, sub, to, onPress, last }: { icon: IconName; title: string; sub?: string; to?: Href; onPress?: () => void; last?: boolean }) {
+export function Row({ icon, title, sub, value, danger, to, onPress, last }: { icon: IconName; title: string; sub?: string; value?: ReactNode; danger?: boolean; to?: Href; onPress?: () => void; last?: boolean }) {
   const go = onPress ?? (to ? () => router.push(to) : undefined);
   return (
     <Pressable disabled={!go} onPress={go} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderBottomWidth: last ? 0 : 1, borderColor: colors.border }}>
-      <IconBadge icon={icon} />
+      <IconBadge icon={icon} danger={danger} />
       <View style={{ flex: 1 }}>
-        <T w="bold" size={15} color={colors.navy}>{title}</T>
+        <T w="bold" size={15} color={danger ? colors.red : colors.navy}>{title}</T>
         {sub && <T size={13} color={colors.textMuted}>{sub}</T>}
       </View>
-      {go ? <Ionicons name="chevron-forward" size={20} color={colors.navy} /> : <Pill label="Soon" tone="grey" />}
+      {value && <View>{value}</View>}
+      {go ? <Ionicons name="chevron-forward" size={20} color={colors.navy} /> : <View><Pill label="Soon" tone="grey" /></View>}
     </Pressable>
   );
 }

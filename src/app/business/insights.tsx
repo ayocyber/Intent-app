@@ -70,7 +70,7 @@ export default function Insights() {
       <View style={{ backgroundColor: colors.navy, borderRadius: radius.lg, padding: 18, marginTop: 24, gap: 10 }}>
         <T w="bold" size={17} color={colors.yellow}>✨ Intent Intelligence</T>
         <T size={14} color="#fff">3-bedroom apartments in Lekki are your most requested property.</T>
-        <Button label="View Customer Intents" size="md" onPress={() => router.push({ pathname: '/business/activity', params: { tab: 'intents' } })} />
+        <Button label="View Customer Intents" size="md" onPress={() => router.dismissTo({ pathname: '/business/activity', params: { tab: 'intents' } })} />
       </View>
     </Screen>
   );

@@ -1,5 +1,4 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { DemandPill, Meta, ResponsePill, SectionHead, Stats, Tabs, TitleHeader } from '@/components/biz';
@@ -59,14 +58,16 @@ function ResponseCard({ r }: { r: BizResponse }) {
 
 export default function Activity() {
   const params = useLocalSearchParams<{ tab?: Tab }>();
-  const [tab, setTab] = useState<Tab>(tabs.some((t) => t.key === params.tab) ? params.tab! : 'all');
+  // The tab lives in the URL because this screen stays mounted in the bottom navigation.
+  const tab: Tab = tabs.find((t) => t.key === params.tab)?.key ?? 'all';
+  const setTab = (t: Tab) => router.setParams({ tab: t });
   const { responses } = useApp();
   const done = demands.filter((d) => d.status === 'fulfilled');
   const open = demands.filter((d) => d.status !== 'fulfilled');
 
   return (
-    <Screen>
-      <TitleHeader title="Intent Activity" />
+    <Screen tab>
+      <TitleHeader back={false} title="Intent Activity" />
       <Tabs value={tab} onChange={setTab} options={tabs} />
       {tab === 'all' && (
         <Stats items={[

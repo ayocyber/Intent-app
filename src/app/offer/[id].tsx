@@ -108,7 +108,7 @@ export default function OfferDetail() {
       <View style={{ flexDirection: 'row', gap: 10, backgroundColor: colors.yellowTint, borderRadius: radius.md, padding: 12, marginTop: 14 }}>
         <Ionicons name="shield-checkmark-outline" size={20} color={colors.link} />
         <T size={13} style={{ flex: 1 }}>
-          Your phone number stays private. Share contact details from the chat only when you&apos;re ready.
+          Your phone number stays private. Chat and call inside Intent.
         </T>
       </View>
     </Screen>

@@ -48,7 +48,7 @@ export default function Respond() {
 
       <View style={{ gap: 10, marginTop: 20 }}>
         <Button label="Start Conversation" variant="navy" size="md" icon={null} leftIcon="chatbubble-ellipses-outline" onPress={() => router.push({ pathname: '/business/chat/[id]', params })} />
-        <Button label="See My Responses" variant="outline" size="md" onPress={() => router.push({ pathname: '/business/activity', params: { tab: 'responses' } })} />
+        <Button label="See My Responses" variant="outline" size="md" onPress={() => router.dismissTo({ pathname: '/business/activity', params: { tab: 'responses' } })} />
       </View>
     </Screen>
   );

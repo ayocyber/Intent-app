@@ -35,7 +35,15 @@ Gaps in the existing screens:
 
 - Colours must be consistent. Use yellow instead of green.
 - Applied in `src/theme/index.ts`: yellow and navy only. Red is only for destructive actions. The verified tick stays blue.
-- The new mockups show the customer's phone number and call buttons. The app leaves these out because the brief (§10, §15) keeps contact details hidden until they are shared. Confirm with the client.
+- The new mockups show the customer's phone number and call buttons. The app leaves these out because the brief (§10, §15) keeps contact details hidden until they are shared. Confirmed by the client on WhatsApp: numbers are never shared (see 2c).
+
+## 2c. Client changes: profile, navigation and calls
+
+- Bottom navigation: Home, Intent, Chat, Profile. This replaces the brief's advice against bottom navigation (§7.1, §20). Used for both account types.
+- Profile, Settings and Manage Account are now separate screens, following the client's mockup in yellow and navy.
+- People chat and call inside the app. Phone numbers are never shared, so the "Share My Contact" action was removed.
+- The call screen is a preview. Real calls need a voice service, a server to issue call tokens, microphone permission and a new app build.
+- Not available yet: dark theme, other currencies, languages and regions, help and legal pages.
 
 ## 3. Technology
 
@@ -45,6 +53,7 @@ Gaps in the existing screens:
 | Database, login, chat, file storage | Supabase | Proposed |
 | AI interpretation | Claude, called from the server only | Proposed |
 | Meaning-based matching | pgvector in Supabase, plus an embedding model | Model to be chosen |
+| In-app voice calls | Provider to be chosen | Needed |
 | Push notifications | Expo Notifications | Proposed |
 | Subscriptions | Paystack | Proposed |
 | Admin console | Next.js website | Proposed |
@@ -65,7 +74,7 @@ API keys stay on the server and never go inside the app.
 | `matches` | Intent, respondent, score, strength, reasons |
 | `offers` | Price, description, photos, availability, status |
 | `conversations`, `messages` | Chat between requester and respondent |
-| `contact_shares` | Consent record for sharing contact details |
+| `calls` | In-app call records: who called, when, how long |
 | `fulfilments`, `reviews` | Selected offer, outcome, rating |
 | `verifications` | Identity and business checks, kept as separate types |
 | `subscriptions` | Plan, trial end date, payment status |
@@ -83,7 +92,7 @@ These belong in the database and server, not only on the screens.
 
 1. A respondent sees an Intent only if they were matched or invited. There is no public list of Intents.
 2. Private Intents are visible only to the requester and authorised respondents.
-3. Phone numbers and other contact details stay hidden until the owner shares them.
+3. Phone numbers are never shared between users. They chat and call inside the app.
 4. Failing a mandatory requirement means no match, however similar everything else is.
 5. Matching never goes beyond the reach the user chose.
 6. After the 7-day trial, a business needs a plan to keep using paid features.
@@ -129,7 +138,7 @@ Example from the brief (§9), used as a test: for a 4-bedroom duplex in Lekki Ph
 - **Done when:** the example in section 6 gives the right result and only eligible businesses are notified.
 
 ### Step 5: Offers, chat and fulfilment
-- Send offer, compare offers, real-time chat and consent-based contact sharing.
+- Send offer, compare offers, real-time chat and in-app voice calls.
 - Select a respondent, mark as fulfilled, and rate.
 - Report a user or problem.
 - **Done when:** two real phones can complete the journey in section 1.

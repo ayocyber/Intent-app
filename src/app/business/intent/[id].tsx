@@ -71,7 +71,7 @@ export default function IntentDetails() {
         </View>
         <Pill label={`${d.fit}% fit`} icon="checkmark-circle" />
       </Card>
-      <Notice icon="lock-closed" style={{ marginTop: 12 }}>Phone and email stay hidden until the customer chooses to share them.</Notice>
+      <Notice icon="lock-closed" style={{ marginTop: 12 }}>Phone numbers and emails stay hidden. Chat and call inside Intent.</Notice>
       {viewings[d.id] && !closed && (
         <Button label="View Viewing Request" variant="outline" size="md" leftIcon="calendar-outline" style={{ marginTop: 14 }} onPress={() => router.push({ pathname: '/business/viewing/[id]', params })} />
       )}

@@ -14,7 +14,7 @@ const visibilityOptions: { key: Visibility; icon: IconName; title: string; body:
 ];
 
 export default function Review() {
-  const { draft, setDraft } = useApp();
+  const { draft, setDraft, prefs } = useApp();
   const p = draft.parsed ?? interpret(draft.text || 'I want to buy a 4-bedroom house in Lekki', draft.city);
 
   const budget =
@@ -26,6 +26,7 @@ export default function Review() {
 
   const rows: { icon: IconName; label: string; value: string }[] = [
     { icon: 'location-outline', label: 'Location', value: p.location ?? draft.city },
+    { icon: 'earth-outline', label: 'Match reach', value: prefs.reach },
     { icon: 'cash-outline', label: 'Budget', value: budget },
     { icon: 'calendar-outline', label: 'Timeline', value: p.timeline ?? 'Flexible' },
     ...p.requirements.map((r) => ({
@@ -116,7 +117,7 @@ export default function Review() {
             <Ionicons name="sparkles" size={20} color={colors.yellowDeep} />
             <T size={13} style={{ flex: 1 }}>
               <T w="semibold" size={13} color="#A07800">Recommended. </T>
-              Your contact details stay hidden until you choose to share them.
+              Your phone number is never shared. You chat and call inside Intent.
             </T>
           </View>
         )}

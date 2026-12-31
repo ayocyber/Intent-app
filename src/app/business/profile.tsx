@@ -41,7 +41,7 @@ export default function BusinessProfile() {
       <Card style={{ paddingVertical: 4 }}>
         <Row icon="cube" title="Products & Supply" sub="What you offer and where" to="/business/supply" />
         <Row icon="stats-chart" title="Business Insights" sub="View analytics" to="/business/insights" />
-        <Row icon="chatbubble-ellipses" title="Responses" sub="Manage your responses" to={{ pathname: '/business/activity', params: { tab: 'responses' } }} />
+        <Row icon="chatbubble-ellipses" title="Responses" sub="Manage your responses" onPress={() => router.dismissTo({ pathname: '/business/activity', params: { tab: 'responses' } })} />
         <Row icon="people" title="Team Members" sub="Manage team" last />
       </Card>
     </Screen>

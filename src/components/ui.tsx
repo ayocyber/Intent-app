@@ -97,15 +97,18 @@ export function Screen({
   style,
   footer,
   bg = colors.surface,
+  tab = false,
 }: {
   children: ReactNode;
   scroll?: boolean;
   style?: StyleProp<ViewStyle>;
   footer?: ReactNode;
   bg?: string;
+  /** Set on bottom-navigation screens, where the tab bar already covers the bottom inset. */
+  tab?: boolean;
 }) {
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: bg }} edges={['top', 'left', 'right', 'bottom']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: bg }} edges={tab ? ['top', 'left', 'right'] : ['top', 'left', 'right', 'bottom']}>
       {scroll ? (
         <ScrollView
           contentContainerStyle={[{ paddingHorizontal: 20, paddingBottom: 32 }, style]}
@@ -176,7 +179,7 @@ export function AppHeader({
             <Ionicons name="notifications-outline" size={26} color={colors.ink} />
             <View style={styles.dot} />
           </Pressable>
-          <Pressable onPress={() => router.push(biz ? '/business/settings' : '/settings')}>
+          <Pressable accessibilityLabel="Profile" onPress={() => router.push(biz ? '/business/account' : '/profile')}>
             <Avatar initials={biz ? business.initials : undefined} />
           </Pressable>
         </View>
@@ -187,7 +190,7 @@ export function AppHeader({
 
 /* ---------- Buttons ---------- */
 
-type BtnVariant = 'primary' | 'navy' | 'outline' | 'ghost';
+type BtnVariant = 'primary' | 'navy' | 'outline' | 'ghost' | 'danger';
 
 export function Button({
   label,
@@ -211,8 +214,8 @@ export function Button({
   size?: 'lg' | 'md' | 'sm';
 }) {
   const bg =
-    variant === 'primary' ? colors.yellow : variant === 'navy' ? colors.navy : 'transparent';
-  const fg = variant === 'navy' ? '#fff' : colors.ink;
+    variant === 'primary' ? colors.yellow : variant === 'navy' ? colors.navy : variant === 'danger' ? colors.red : 'transparent';
+  const fg = variant === 'navy' || variant === 'danger' ? '#fff' : colors.ink;
   const h = size === 'lg' ? 58 : size === 'md' ? 48 : 38;
   return (
     <Pressable

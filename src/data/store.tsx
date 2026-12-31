@@ -17,9 +17,22 @@ export interface Viewing {
   status: 'proposed' | 'confirmed' | 'cancelled';
 }
 
+export interface Prefs {
+  reach: string;
+  currency: string;
+  appearance: string;
+  language: string;
+  region: string;
+}
+
 interface AppState {
   account: AccountType | null;
   setAccount: (a: AccountType | null) => void;
+  /** Account types created or signed into during this session. */
+  accounts: AccountType[];
+  removeAccount: (a: AccountType) => void;
+  prefs: Prefs;
+  setPrefs: (p: Partial<Prefs>) => void;
   /** Home route for the signed-in account type. */
   home: '/home' | '/business';
   draft: Draft;
@@ -34,10 +47,14 @@ interface AppState {
 
 const emptyDraft: Draft = { text: '', city: 'Lagos', visibility: 'matched' };
 
+const defaultPrefs: Prefs = { reach: 'Local', currency: 'NGN (₦)', appearance: 'Light', language: 'English', region: 'Nigeria' };
+
 const Ctx = createContext<AppState | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [account, setAccount] = useState<AccountType | null>(null);
+  const [accounts, setAccounts] = useState<AccountType[]>([]);
+  const [prefs, setPrefsState] = useState<Prefs>(defaultPrefs);
   const [draft, setDraftState] = useState<Draft>(emptyDraft);
   const [responses, setResponses] = useState<BizResponse[]>(initialResponses);
   const [viewings, setViewings] = useState<Record<string, Viewing>>(() => ({
@@ -47,7 +64,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AppState>(
     () => ({
       account,
-      setAccount,
+      setAccount: (a) => {
+        setAccount(a);
+        if (a) setAccounts((prev) => (prev.includes(a) ? prev : [...prev, a]));
+      },
+      accounts,
+      removeAccount: (a) => {
+        setAccounts((prev) => prev.filter((x) => x !== a));
+        setAccount(null);
+        setDraftState(emptyDraft);
+        setPrefsState(defaultPrefs);
+      },
+      prefs,
+      setPrefs: (p) => setPrefsState((prev) => ({ ...prev, ...p })),
       home: account === 'business' ? '/business' : '/home',
       draft,
       setDraft: (d) => setDraftState((prev) => ({ ...prev, ...d })),
@@ -57,7 +86,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       viewings,
       setViewing: (id, v) => setViewings((prev) => ({ ...prev, [id]: v })),
     }),
-    [account, draft, responses, viewings],
+    [account, accounts, prefs, draft, responses, viewings],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

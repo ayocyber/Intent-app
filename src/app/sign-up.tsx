@@ -7,6 +7,7 @@ import { Button, Checkbox, Chip, Field, LinkText, Logo, Screen, Segmented, T } f
 import { useApp } from '@/data/store';
 import type { AccountType } from '@/data/types';
 import { colors } from '@/theme';
+import { startAt } from '@/utils/session';
 
 export default function SignUp() {
   const params = useLocalSearchParams<{ type?: AccountType }>();
@@ -19,7 +20,7 @@ export default function SignUp() {
   const submit = () => {
     // TODO: create account via Supabase; business accounts start the 7-day trial.
     setAccount(type);
-    router.replace(biz ? '/business/onboarding' : '/discover');
+    startAt(biz ? '/business/onboarding' : '/discover');
   };
 
   return (

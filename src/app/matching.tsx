@@ -36,7 +36,7 @@ export default function Matching() {
 
   return (
     <Screen>
-      <AppHeader back={false} right={false} onClose={() => router.replace(home)} />
+      <AppHeader back={false} right={false} onClose={() => router.dismissTo(home)} />
       <View style={{ alignItems: 'center' }}>
         <Orbit size={300} spin icons={['home', 'cart-outline', 'people', 'briefcase', 'car']} />
         <T w="extrabold" size={26} color={colors.ink}>

@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Bubble, Composer, KeyboardView } from '@/components/Chat';
 import { AppHeader, Avatar, Chip, MediaTile, T } from '@/components/ui';
-import { offers, respondentChat } from '@/data/mock';
+import { chats, offers } from '@/data/mock';
 import type { ChatMessage } from '@/data/types';
 import { colors, formatNaira, radius } from '@/theme';
 
@@ -14,7 +14,7 @@ export default function Chat() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const offer = offers.find((o) => o.id === id) ?? offers[0];
   const r = offer.respondent;
-  const [msgs, setMsgs] = useState<ChatMessage[]>(respondentChat);
+  const [msgs, setMsgs] = useState<ChatMessage[]>(chats[offer.id]?.messages ?? []);
   const scroll = useRef<ScrollViewInstance>(null);
 
   const send = (text: string) => {
@@ -43,6 +43,9 @@ export default function Chat() {
               <T size={12} color={colors.textMuted}>Online now</T>
             </View>
           </View>
+          <Pressable accessibilityLabel={`Call ${r.name}`} onPress={() => router.push({ pathname: '/call/[id]', params: { id: offer.id } })} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.yellow, alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name="call" size={20} color={colors.navy} />
+          </Pressable>
           <Pressable style={{ width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="ellipsis-vertical" size={18} color={colors.ink} />
           </Pressable>
@@ -79,7 +82,6 @@ export default function Chat() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
             <Chip label="Schedule Viewing" icon="calendar-outline" onPress={() => send('Can we schedule a viewing?')} />
             <Chip label="More Info" icon="information-circle-outline" onPress={() => send('Please share more information.')} />
-            <Chip label="Share My Contact" icon="call-outline" onPress={() => send('📇 Contact details shared with ' + r.name)} />
           </ScrollView>
           <Composer onSend={send} />
         </View>

@@ -17,8 +17,8 @@ export default function Chats() {
   const [q, setQ] = useState('');
   const list = all.filter((c) => match(c, filter) && `${c.d.customer} ${c.d.title} ${c.last}`.toLowerCase().includes(q.trim().toLowerCase()));
   return (
-    <Screen>
-      <TitleHeader title="Conversations" sub="Chat with your matched customers." />
+    <Screen tab>
+      <TitleHeader back={false} title="Conversations" sub="Chat with your matched customers." />
       <Tabs value={filter} onChange={setFilter} options={(['all', 'unread', 'active', 'closed'] as Filter[]).map((f) => ({ key: f, label: `${f[0].toUpperCase()}${f.slice(1)} (${all.filter((c) => match(c, f)).length})` }))} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, height: 50, borderRadius: radius.pill, backgroundColor: colors.surfaceAlt, paddingHorizontal: 16, marginBottom: 14 }}>
         <Ionicons name="search" size={20} color={colors.textMuted} />

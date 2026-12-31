@@ -61,6 +61,9 @@ export default function BusinessChat() {
               <T size={13} color={colors.textMuted}>Active now</T>
             </View>
           </View>
+          <Pressable accessibilityLabel={`Call ${d.customer}`} onPress={() => router.push({ pathname: '/call/[id]', params: { id: d.id } })} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.yellow, alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name="call" size={20} color={colors.navy} />
+          </Pressable>
         </View>
         <Pressable onPress={() => router.push({ pathname: '/business/intent/[id]', params: { id: d.id } })} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 16, padding: 12, borderRadius: radius.md, backgroundColor: colors.yellowSoft }}>
           <Ionicons name="locate" size={22} color={colors.navy} />

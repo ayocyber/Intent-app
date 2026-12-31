@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { AppHeader, Card, Screen, T } from '@/components/ui';
 import { interpret } from '@/data/interpret';
-import { intents } from '@/data/mock';
+import { chats, intents } from '@/data/mock';
 import { useApp } from '@/data/store';
 import { colors, fonts, radius, shadow } from '@/theme';
 
@@ -29,7 +29,7 @@ export default function Home() {
   };
 
   return (
-    <Screen>
+    <Screen tab>
       <AppHeader back={false} tagline={false} />
 
       <View style={{ alignItems: 'center', marginTop: 28 }}>
@@ -104,9 +104,9 @@ export default function Home() {
             { icon: 'chatbubbles' as const, n: responses, label: 'New\nResponses', go: () => router.push('/matches') },
             {
               icon: 'time' as const,
-              n: 3,
+              n: Object.keys(chats).length,
               label: 'Recent\nConversations',
-              go: () => router.push({ pathname: '/chat/[id]', params: { id: 'off_1' } }),
+              go: () => router.push('/chats'),
             },
           ].map((s, i) => (
             <Pressable

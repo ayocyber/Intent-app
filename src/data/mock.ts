@@ -203,7 +203,7 @@ export const offers: Offer[] = [
   },
 ];
 
-export const respondentChat: ChatMessage[] = [
+const primehavenChat: ChatMessage[] = [
   { id: 'm1', from: 'me', text: 'Can you share more details about this property?', time: '9:42 AM' },
   {
     id: 'm2',
@@ -226,6 +226,22 @@ export const respondentChat: ChatMessage[] = [
     time: '9:46 AM',
   },
 ];
+
+/** Personal conversations, keyed by offer id. */
+export const chats: Record<string, { ago: string; messages: ChatMessage[] }> = {
+  off_1: { ago: '2m ago', messages: primehavenChat },
+  off_2: {
+    ago: '1h ago',
+    messages: [
+      { id: 'm1', from: 'me', text: 'Hello, can I see the house this week?', time: '8:30 AM' },
+      { id: 'm2', from: 'them', text: 'Viewing is possible on Saturday.', time: '8:41 AM' },
+    ],
+  },
+  off_3: {
+    ago: '1 day ago',
+    messages: [{ id: 'm1', from: 'them', text: 'Hi, our terrace duplex in Chevron is still available.', time: '4:15 PM' }],
+  },
+};
 
 export const notifications = [
   { id: 'n1', icon: 'pricetag-outline', title: 'New offer from PrimeHaven Homes', body: '4 Bedroom House in Lekki', time: '2m' },
